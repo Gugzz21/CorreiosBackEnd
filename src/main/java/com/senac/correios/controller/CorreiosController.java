@@ -1,24 +1,23 @@
 package com.senac.correios.controller;
 
-import com.senac.correios.CorreiosApplication;
-import com.senac.correios.interfac.ProjetoFeignClient;
+import com.senac.correios.dto.EnderecoResponse;
+import com.senac.correios.service.CorreiosService; // 1. Importa o Service
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping()
+@RequestMapping("/cep")
 public class CorreiosController {
 
     @Autowired
-    ProjetoFeignClient projetoFeignClient;
+    CorreiosService correiosService;
 
-    @GetMapping()
+    @GetMapping("/{cep}")
     @CrossOrigin(origins = "*")
-    public ResponseEntity<CorreiosApplication> listarLugares(){
-        return ResponseEntity.ok(projetoFeignClient.findById(1).getBody());
+    public ResponseEntity<EnderecoResponse> getEnderecoPorCep(@PathVariable("cep") String cep){
+        EnderecoResponse endereco = correiosService.buscarEnderecoPorCep(cep);
+
+        return ResponseEntity.ok(endereco);
     }
 }

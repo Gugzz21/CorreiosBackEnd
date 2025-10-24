@@ -1,21 +1,21 @@
 package com.senac.correios.dto;
 
-public class CorreiosResponse {
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-    private String logadouro;
 
+public class EnderecoResponse {
+    private String logradouro;
     private String bairro;
-
     private String localidade;
-
     private String estado;
 
-    public String getLogadouro() {
-        return logadouro;
+
+    public String getLogradouro() {
+        return logradouro;
     }
 
-    public void setLogadouro(String logadouro) {
-        this.logadouro = logadouro;
+    public void setLogradouro(String logradouro) {
+        this.logradouro = logradouro;
     }
 
     public String getBairro() {

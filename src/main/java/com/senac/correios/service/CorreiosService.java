@@ -1,17 +1,19 @@
 package com.senac.correios.service;
 
-import com.senac.correios.CorreiosApplication;
-import com.senac.correios.interfac.ProjetoFeignClient;
+import com.senac.correios.dto.EnderecoResponse; // 1. Importa o DTO correto
+import com.senac.correios.interfac.ViaCepClient;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
 public class CorreiosService {
 
-    private ProjetoFeignClient projetoFeignClient;
+    @Autowired
+    private ViaCepClient viaCepClient;
+    public EnderecoResponse buscarEnderecoPorCep(String cep) {
+        ResponseEntity<EnderecoResponse> response = viaCepClient.findByCep(cep);
 
-    public CorreiosService(ProjetoFeignClient projetoFeignClient){
-        this.projetoFeignClient = projetoFeignClient;
+        return response.getBody();
     }
-
-    CorreiosApplication projeto = projetoFeignClient.findById(id).getBody();
 }
